@@ -1,0 +1,319 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Customer & Channels",
+  "name": "bm_view_2",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "b1000000000000000001",
+      "189ea6fa0e6a2a910d7c",
+      "b97e5d95ac45405c2e04",
+      "3e926a42c18963010ca4",
+      "7613827630ced9bdd4d5",
+      "d596cd740c1838e95811",
+      "bde6c4fccdb0acb55a01",
+      "a6a2434c58e2bbb6ca8e",
+      "25ad13aa012b2c14ca89",
+      "f21c3bd9226a954a007e",
+      "750d96c3037d25d38042",
+      "e06e53c0a46814eb8874",
+      "fe33132e70707d3267d5",
+      "55ceba80641c7d00c456",
+      "bd025db32d68ad5de6e1",
+      "63d8ad02aa0d011a9202",
+      "b2000000000000000002",
+      "b2000000000000000010",
+      "b2000000000000000011",
+      "b2000000000000000012",
+      "b2000000000000000013",
+      "b2000000000000000020",
+      "b2000000000000000021",
+      "b2000000000000000022",
+      "b2000000000000000023",
+      "b2000000000000000030",
+      "b2000000000000000031",
+      "b2000000000000000032",
+      "b2000000000000000033",
+      "b2000000000000000040",
+      "b2000000000000000041",
+      "b2000000000000000042",
+      "b2000000000000000043",
+      "b3000000000000000003",
+      "b3000000000000000010",
+      "b3000000000000000011",
+      "b3000000000000000012",
+      "b3000000000000000013",
+      "b3000000000000000020",
+      "b3000000000000000021",
+      "b3000000000000000022",
+      "b3000000000000000023",
+      "b3000000000000000030",
+      "b3000000000000000031",
+      "b3000000000000000032",
+      "b3000000000000000033",
+      "b3000000000000000040",
+      "b3000000000000000041",
+      "b3000000000000000042",
+      "b3000000000000000043"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "5bf661e510407317072a",
+    "sections": {
+      "5bf661e510407317072a": {
+        "visualContainers": {
+          "b97e5d95ac45405c2e04": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "3e926a42c18963010ca4": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "7613827630ced9bdd4d5": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "bde6c4fccdb0acb55a01": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "a6a2434c58e2bbb6ca8e": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "25ad13aa012b2c14ca89": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "750d96c3037d25d38042": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "e06e53c0a46814eb8874": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "fe33132e70707d3267d5": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "55ceba80641c7d00c456": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "bd025db32d68ad5de6e1": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "63d8ad02aa0d011a9202": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b2000000000000000011": {
+            "singleVisual": {}
+          },
+          "b2000000000000000012": {
+            "singleVisual": {}
+          },
+          "b2000000000000000013": {
+            "singleVisual": {}
+          },
+          "b2000000000000000021": {
+            "singleVisual": {}
+          },
+          "b2000000000000000022": {
+            "singleVisual": {}
+          },
+          "b2000000000000000023": {
+            "singleVisual": {}
+          },
+          "b2000000000000000031": {
+            "singleVisual": {}
+          },
+          "b2000000000000000032": {
+            "singleVisual": {}
+          },
+          "b2000000000000000033": {
+            "singleVisual": {}
+          },
+          "b2000000000000000041": {
+            "singleVisual": {}
+          },
+          "b2000000000000000042": {
+            "singleVisual": {}
+          },
+          "b2000000000000000043": {
+            "singleVisual": {}
+          },
+          "b3000000000000000011": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b3000000000000000012": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b3000000000000000013": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b3000000000000000021": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b3000000000000000022": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b3000000000000000023": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b3000000000000000031": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b3000000000000000032": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b3000000000000000033": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b3000000000000000041": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b3000000000000000042": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b3000000000000000043": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        },
+        "visualContainerGroups": {
+          "b1000000000000000001": {
+            "isHidden": true
+          },
+          "189ea6fa0e6a2a910d7c": {
+            "isHidden": true
+          },
+          "d596cd740c1838e95811": {
+            "isHidden": true
+          },
+          "f21c3bd9226a954a007e": {
+            "isHidden": true
+          },
+          "b2000000000000000002": {
+            "isHidden": false
+          },
+          "b2000000000000000010": {
+            "isHidden": false
+          },
+          "b2000000000000000020": {
+            "isHidden": false
+          },
+          "b2000000000000000030": {
+            "isHidden": false
+          },
+          "b2000000000000000040": {
+            "isHidden": false
+          },
+          "b3000000000000000003": {
+            "isHidden": true
+          },
+          "b3000000000000000010": {
+            "isHidden": true
+          },
+          "b3000000000000000020": {
+            "isHidden": true
+          },
+          "b3000000000000000030": {
+            "isHidden": true
+          },
+          "b3000000000000000040": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

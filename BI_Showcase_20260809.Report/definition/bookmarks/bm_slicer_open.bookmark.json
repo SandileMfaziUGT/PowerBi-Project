@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Open Slicer",
+  "name": "bm_slicer_open",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "2eb56fb08720e25c0041",
+      "61641b3008940ac3b299",
+      "a1cee87270eb705c0440",
+      "db6a13e29b9316eab0e8",
+      "s1000000000000000010",
+      "s1000000000000000011",
+      "s1000000000000000012",
+      "s1000000000000000013",
+      "s1000000000000000014"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "5bf661e510407317072a",
+    "sections": {
+      "5bf661e510407317072a": {
+        "visualContainers": {
+          "2eb56fb08720e25c0041": {
+            "singleVisual": {}
+          },
+          "61641b3008940ac3b299": {
+            "singleVisual": {}
+          },
+          "a1cee87270eb705c0440": {
+            "singleVisual": {}
+          },
+          "db6a13e29b9316eab0e8": {
+            "singleVisual": {}
+          },
+          "s1000000000000000010": {
+            "singleVisual": {}
+          },
+          "s1000000000000000011": {
+            "singleVisual": {}
+          },
+          "s1000000000000000012": {
+            "singleVisual": {}
+          },
+          "s1000000000000000013": {
+            "singleVisual": {}
+          },
+          "s1000000000000000014": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}

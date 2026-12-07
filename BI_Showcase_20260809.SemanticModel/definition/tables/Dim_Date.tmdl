@@ -1,0 +1,158 @@
+table Dim_Date
+	lineageTag: affdd348-92b1-4686-92bc-3622351fc30f
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 5466ea23-2158-4232-84b9-4770f7622b9b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		lineageTag: a71b99cf-bd9b-4aff-a3f3-869aff7c9664
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DateKey]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Year
+		formatString: 0
+		lineageTag: c03ac117-ddfc-43b9-a05e-be9c383bf32e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: fa9af5d4-02ad-486e-992a-0c5ec0f20af1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Name'
+		lineageTag: 3b01c1b0-1546-4658-b4ae-5b33c0860a04
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Short'
+		lineageTag: 69e21794-4780-42f4-b90e-2344c88d5c75
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Short]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 5e09027d-6c61-4c53-adaf-5abff602a558
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Month
+		lineageTag: b50e0d4c-ce78-42cd-ae4b-2cb11d4288a6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year-Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week Name'
+		lineageTag: e0f644e6-9763-42e9-ae20-d2aee62cb69f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day of Week Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week Number'
+		formatString: 0
+		lineageTag: 588d5d2f-cce4-46a6-bcea-e1381501da2e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day of Week Number]
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Weekend'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 15d544f4-aa2e-4812-9e8d-b275e0f124ce
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Is Weekend]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UK Financial Year'
+		lineageTag: a58a3a4d-4486-45a1-8b20-bd50bba99189
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [UK Financial Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UK Financial Quarter'
+		lineageTag: 4ef31fdb-bb9c-41ad-8809-e989e160cb4f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [UK Financial Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UK Financial Period'
+		formatString: 0
+		lineageTag: aff89c07-a5b2-4c9f-bb6e-c5aa0184c219
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [UK Financial Period]
+
+		annotation SummarizationSetBy = User
+
+	partition Dim_Date = calculated
+		mode: import
+		source = ```
+				
+				VAR StartDate = DATE(2023, 1, 1)
+				VAR EndDate = DATE(2026, 12, 31)
+				RETURN
+				ADDCOLUMNS (
+				    CALENDAR (StartDate, EndDate),
+				    "DateKey", VALUE(FORMAT([Date], "YYYYMMDD")),
+				    "Year", YEAR([Date]),
+				    "Month Number", MONTH([Date]),
+				    "Month Name", FORMAT([Date], "MMMM"),
+				    "Month Short", FORMAT([Date], "MMM"),
+				    "Quarter", "Q" & QUARTER([Date]),
+				    "Year-Month", FORMAT([Date], "YYYY-MM"),
+				    "Day of Week Name", FORMAT([Date], "DDDD"),
+				    "Day of Week Number", WEEKDAY([Date], 2), // Monday = 1
+				    "Is Weekend", IF(WEEKDAY([Date], 2) >= 6, TRUE(), FALSE()),
+				    
+				    // Standardize UK Financial Year (April 1st - March 31st)
+				    "UK Financial Year", IF(MONTH([Date]) >= 4, 
+				                            "FY " & YEAR([Date]) & "/" & RIGHT(YEAR([Date]) + 1, 2), 
+				                            "FY " & YEAR([Date]) - 1 & "/" & RIGHT(YEAR([Date]), 2)),
+				    "UK Financial Quarter", "FQ" & IF(MONTH([Date]) >= 4, 
+				                                      INT((MONTH([Date]) - 4) / 3) + 1, 
+				                                      INT((MONTH([Date]) + 8) / 3) + 1),
+				    "UK Financial Period", IF(MONTH([Date]) >= 4, MONTH([Date]) - 3, MONTH([Date]) + 9)
+				)
+				```
+
+	annotation PBI_Id = 897c202df2ed40a8a4d72209bb757642
+

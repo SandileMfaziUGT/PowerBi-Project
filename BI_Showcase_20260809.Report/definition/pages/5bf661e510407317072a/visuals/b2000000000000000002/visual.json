@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "b2000000000000000002",
+  "position": {
+    "x": 96,
+    "y": 208,
+    "z": 5100,
+    "height": 502,
+    "width": 1174,
+    "tabOrder": 19000
+  },
+  "visualGroup": {
+    "displayName": "View 2 - Customer & Channel Deep-Dive",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

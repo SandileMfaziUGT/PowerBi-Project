@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "d596cd740c1838e95811",
+  "position": {
+    "x": 644.11764705882354,
+    "y": 0.445216462837,
+    "z": 4000,
+    "height": 186.45228909465021,
+    "width": 529.66666666666674,
+    "tabOrder": 12000
+  },
+  "visualGroup": {
+    "displayName": "MarginImpactMatrix",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "b1000000000000000001"
+}

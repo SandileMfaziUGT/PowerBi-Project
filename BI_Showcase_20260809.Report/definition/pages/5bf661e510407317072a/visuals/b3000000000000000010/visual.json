@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "b3000000000000000010",
+  "position": {
+    "x": 0.11764705882352181,
+    "y": 0,
+    "z": 1000,
+    "height": 256,
+    "width": 624,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "CampaignSpendVsROAS",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "b3000000000000000003",
+  "isHidden": true
+}

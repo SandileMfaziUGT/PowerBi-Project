@@ -1,0 +1,132 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "63d8ad02aa0d011a9202",
+  "position": {
+    "x": 0.117647058823522,
+    "y": 293,
+    "z": 1500,
+    "height": 209,
+    "width": 624,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "pythonVisual",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Revenue UK FYTD"
+                }
+              },
+              "queryRef": "_Measures.Revenue UK FYTD",
+              "nativeQueryRef": "Revenue UK FYTD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Revenue Target"
+                }
+              },
+              "queryRef": "_Measures.Revenue Target",
+              "nativeQueryRef": "Revenue Target"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Revenue UK FYTD"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "script": [
+        {
+          "properties": {
+            "source": {
+              "expr": {
+                "Literal": {
+                  "Value": "'# The following code to create a dataframe and remove duplicated rows is always executed and acts as a preamble for your script: \n\n# dataset = pandas.DataFrame(Revenue UK FYTD, Revenue Target)\n# dataset = dataset.drop_duplicates()\n\n# Paste or type your script code here:\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\n# Power BI automatically provides the data in a pandas dataframe called ''dataset''\n# We extract the aggregate sums to plot\ncurrent = dataset[''Revenue UK FYTD''].sum()\ntarget = dataset[''Revenue Target''].sum()\n\n# 1. Setup the minimalist canvas\nfig, ax = plt.subplots(figsize=(8, 2.5), facecolor=''white'')\nax.set_facecolor(''white'')\n\n# 2. Plot the Target Background Track (Light Grey)\nax.barh(''YTD Revenue'', target, color=''#E0E0E0'', height=0.4)\n\n# 3. Dynamic Color Logic (Green if pacing > 80% of target, else Red)\nbar_color = ''#177B57'' if current >= (target * 0.8) else ''#D93836''\n\n# 4. Plot the Current Revenue Bar (Foreground)\nax.barh(''YTD Revenue'', current, color=bar_color, height=0.25)\n\n# 5. Add the strict Target Marker Line (Charcoal)\nax.axvline(target, color=''#1A1A1A'', linewidth=4, ymin=0.25, ymax=0.75)\n\n# 6. Formatting: Remove all standard chart borders (spines) and axes\nax.spines[''top''].set_visible(False)\nax.spines[''right''].set_visible(False)\nax.spines[''left''].set_visible(False)\nax.spines[''bottom''].set_visible(False)\nax.xaxis.set_visible(False)\nax.yaxis.set_tick_params(length=0)\nax.set_yticklabels([''YTD Pacing''], fontsize=12, color=''#1A1A1A'', fontweight=''bold'')\n\n# 7. Add direct data labels inside the chart\n# Formats numbers with commas and removes decimals for a clean executive view\nax.text(current - (target * 0.02), 0, f''£{current:,.0f}'', \n        va=''center'', ha=''right'', color=''white'', fontweight=''bold'', fontsize=12)\n\nax.text(target + (target * 0.02), 0, f''Target: £{target:,.0f}'', \n        va=''center'', ha=''left'', color=''#1A1A1A'', fontweight=''bold'', fontsize=12)\n\n# Render the visual\nplt.tight_layout()\nplt.show()'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Python'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#999999'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "b1000000000000000001"
+}

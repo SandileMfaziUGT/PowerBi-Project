@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "b1000000000000000001",
+  "position": {
+    "x": 95.882352941176478,
+    "y": 208,
+    "z": 5000,
+    "height": 502,
+    "width": 1173.7843137254904,
+    "tabOrder": 10000
+  },
+  "visualGroup": {
+    "displayName": "View 1 - Executive Overview",
+    "groupMode": "ScaleMode"
+  }
+}

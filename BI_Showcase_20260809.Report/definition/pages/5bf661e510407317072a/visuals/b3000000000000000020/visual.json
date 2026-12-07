@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "b3000000000000000020",
+  "position": {
+    "x": 0.11764705882352181,
+    "y": 264,
+    "z": 2000,
+    "height": 238,
+    "width": 624,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "CampaignFunnelMatrix",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "b3000000000000000003",
+  "isHidden": true
+}

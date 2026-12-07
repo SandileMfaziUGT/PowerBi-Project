@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "189ea6fa0e6a2a910d7c",
+  "position": {
+    "x": 0.117647058823508,
+    "y": 0,
+    "z": 5000,
+    "height": 256,
+    "width": 624,
+    "tabOrder": 18000
+  },
+  "visualGroup": {
+    "displayName": "Growth vs. Margin Degradation (TTM)",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "b1000000000000000001"
+}

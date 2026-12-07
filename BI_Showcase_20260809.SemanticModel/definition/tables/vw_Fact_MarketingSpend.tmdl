@@ -1,0 +1,92 @@
+table vw_Fact_MarketingSpend
+	lineageTag: aada348e-d771-4701-b025-44a43c474427
+
+	column MarketingSpendKey
+		dataType: int64
+		formatString: 0
+		lineageTag: cdbb6487-b89e-4a79-943c-fa4eaa530bed
+		summarizeBy: count
+		sourceColumn: MarketingSpendKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpendDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aeb1bf71-e195-4120-9987-16abe9ef7a22
+		summarizeBy: none
+		sourceColumn: SpendDate
+
+		variation Variation
+			isDefault
+			relationship: 4b37ac7c-dbc8-479d-89c4-09c18644d3b2
+			defaultHierarchy: LocalDateTable_99d4eb70-9459-4a5b-a25d-b8cd1b79d48b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CampaignName
+		dataType: string
+		lineageTag: 4e5d9186-a067-439b-bf54-d7c42cf83e8a
+		summarizeBy: none
+		sourceColumn: CampaignName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Impressions
+		dataType: int64
+		formatString: 0
+		lineageTag: 596e2dfe-4979-451d-a206-b7090acaa77a
+		summarizeBy: sum
+		sourceColumn: Impressions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clicks
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c3875f2-49db-48b2-9854-034a4f5e0641
+		summarizeBy: sum
+		sourceColumn: Clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column AdSpendGBP
+		dataType: double
+		lineageTag: 5c8b7c3e-209c-420e-b7fc-ce644a47364c
+		summarizeBy: sum
+		sourceColumn: AdSpendGBP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SourceChannel
+		dataType: string
+		lineageTag: 4d446772-32a5-40a8-b9be-663311edd4c7
+		summarizeBy: none
+		sourceColumn: SourceChannel
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpendDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 793e9e88-e105-4833-9b91-d32f8781c6bc
+		summarizeBy: none
+		sourceColumn: SpendDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_Fact_MarketingSpend = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".", "BI_Showcase"),
+				    dbo_vw_Fact_MarketingSpend = Source{[Schema="dbo",Item="vw_Fact_MarketingSpend"]}[Data]
+				in
+				    dbo_vw_Fact_MarketingSpend
+
+	annotation PBI_ResultType = Table
+

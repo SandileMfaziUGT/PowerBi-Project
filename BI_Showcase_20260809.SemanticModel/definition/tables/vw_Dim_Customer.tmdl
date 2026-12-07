@@ -1,0 +1,71 @@
+table vw_Dim_Customer
+	lineageTag: e893b0a3-6b9d-44be-9fdd-78ba2273aa76
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a7cf0bc-5fac-4505-a490-dbd4738b1a6b
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: 9a53173e-f383-4d97-b1a3-11151ccc5fd3
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: f2d6e402-fe68-4f7c-aa74-9b7a43eca59a
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column UK_Postcode
+		dataType: string
+		lineageTag: 6fe7814a-12a1-407b-9885-2e9736109ece
+		summarizeBy: none
+		sourceColumn: UK_Postcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column UK_Region
+		dataType: string
+		lineageTag: 67d632c6-3139-4bed-9f42-62aa6f9cfdfe
+		summarizeBy: none
+		sourceColumn: UK_Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountCreatedDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 670391e7-46af-4cdf-bee0-3a6e8746cd8f
+		summarizeBy: none
+		sourceColumn: AccountCreatedDate
+
+		variation Variation
+			isDefault
+			relationship: 5c143713-c84d-4d65-9692-cbca5eb052bf
+			defaultHierarchy: LocalDateTable_c1050ce7-ad44-4942-ba9c-48d7b4ed9ffe.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition vw_Dim_Customer = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".", "BI_Showcase"),
+				    dbo_vw_Dim_Customer = Source{[Schema="dbo",Item="vw_Dim_Customer"]}[Data]
+				in
+				    dbo_vw_Dim_Customer
+
+	annotation PBI_ResultType = Table
+

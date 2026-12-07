@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "b3000000000000000003",
+  "position": {
+    "x": 95.882352941176478,
+    "y": 208,
+    "z": 5200,
+    "height": 502,
+    "width": 1173.7843137254904,
+    "tabOrder": 5200
+  },
+  "visualGroup": {
+    "displayName": "View 3 - Marketing & Campaign ROI",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

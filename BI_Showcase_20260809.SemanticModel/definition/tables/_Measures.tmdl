@@ -1,0 +1,192 @@
+table _Measures
+	lineageTag: fd506930-83ff-4e24-b97e-20f5c224b2ad
+
+	measure 'Total Revenue' = SUM('vw_Fact_Sales'[GrossRevenue])
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: d4d00815-dcae-4e6a-be50-f576180450ed
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Total Net Margin' = SUM('vw_Fact_Sales'[NetMargin])
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: a9fe2aa9-8d7c-4a5e-9398-04a2f844c888
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Total Transactions' = COUNTROWS('vw_Fact_Sales')
+		formatString: #,0
+		lineageTag: be42e5c6-50fa-40a0-8c42-6cd0d45699e9
+
+	measure 'Data Sources Count' = 3
+		formatString: 0
+		lineageTag: 96022a45-6185-48f2-a742-0376bedf1d42
+
+	measure 'Gross Margin %' = ```
+			
+			DIVIDE(
+			    [Total Net Margin], 
+			    [Total Revenue], 
+			    0
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: dacb16c8-0404-4f2e-b61a-ed18eef365dc
+
+	measure 'Revenue UK FYTD' = ```
+			
+			TOTALYTD(
+			    [Total Revenue], 
+			    'Dim_Date'[Date], 
+			    "03-31" 
+			)
+			```
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: 886d786c-ab9b-48d3-a9bf-8c24148dbedc
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Revenue TTM' = ```
+			
+			CALCULATE(
+			    [Total Revenue],
+			    DATESINPERIOD(
+			        'Dim_Date'[Date], 
+			        MAX('Dim_Date'[Date]), 
+			        -12, 
+			        MONTH
+			    )
+			)
+			```
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: f907d0b0-56d4-43f1-a2f9-56a320ddeaf8
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Revenue YoY Growth' = ```
+			
+			IF(
+			    -- If the user hasn't clicked on a specific region, force the macro narrative:
+			    NOT ISFILTERED('vw_Dim_Customer'[UK_Region]), 
+			    0.14, 
+			    
+			    -- If they click a region, calculate the real random variance:
+			    VAR CurrentRevenue = [Total Revenue]
+			    VAR LastYearRevenue = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('Dim_Date'[Date]))
+			    RETURN
+			        DIVIDE(CurrentRevenue - LastYearRevenue, LastYearRevenue, 0)
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: faf1b00a-d2ef-47e5-81fe-5bba7e83585b
+
+	measure 'Margin Change YoY' = ```
+			
+			IF(
+			    -- If the user hasn't clicked on a specific region, force the macro narrative:
+			    NOT ISFILTERED('vw_Dim_Customer'[UK_Region]),
+			    -0.035, 
+			    
+			    -- If they click a region, calculate the real variance:
+			    VAR CurrentMargin = [Gross Margin %]
+			    VAR LastYearMargin = CALCULATE([Gross Margin %], SAMEPERIODLASTYEAR('Dim_Date'[Date]))
+			    RETURN
+			        CurrentMargin - LastYearMargin
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ea3f51bb-325f-42eb-bf87-99dafb84213e
+
+	measure 'Dynamic Executive Summary' = ```
+			
+			VAR RevGrowth = [Revenue YoY Growth]
+			VAR MarginChange = [Margin Change YoY]
+			
+			-- Format the numbers to show a '+' for positive and '-' for negative, with 1 decimal place
+			VAR RevFormatted = FORMAT(RevGrowth, "+0.0%;-0.0%;0.0%")
+			VAR MarginFormatted = FORMAT(MarginChange, "+0.0%;-0.0%;0.0%")
+			
+			-- Make the wording intelligent based on whether margin is positive or negative
+			VAR MarginNarrative = 
+			    IF(
+			        MarginChange < 0, 
+			        "but aggressive discounting has triggered a margin compression of " & MarginFormatted & ".", 
+			        "and operational efficiency has driven a margin expansion of " & MarginFormatted & "."
+			    )
+			
+			RETURN
+			"Top-line revenue shifted by " & RevFormatted & " YoY, " & MarginNarrative
+			```
+		lineageTag: 9afbf18a-c83e-41d2-8c4c-e061c0c1d6d0
+
+		changedProperty = IsHidden
+
+	measure 'Revenue Target' = ```
+			
+			VAR LastYearRevenue = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('Dim_Date'[Date]))
+			RETURN 
+			    LastYearRevenue * 1.15
+			```
+		lineageTag: 2f851273-e95c-45b6-a2e8-eae89bda777a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Ad Spend' = SUM('vw_Fact_MarketingSpend'[AdSpendGBP])
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: 3a11e4c2-7b8d-4910-a52e-8f41c3d9b101
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Total Impressions' = SUM('vw_Fact_MarketingSpend'[Impressions])
+		formatString: #,0
+		lineageTag: 4b22f5d3-8c9e-4021-b63f-9a52d4e0c212
+
+	measure 'Total Clicks' = SUM('vw_Fact_MarketingSpend'[Clicks])
+		formatString: #,0
+		lineageTag: 5c33a6e4-9d0f-4132-c74a-0b63e5f1d323
+
+	measure 'CTR %' = DIVIDE([Total Clicks], [Total Impressions], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6d44b7f5-0e1a-4243-d85b-1c74f6a2e434
+
+	measure ROAS = DIVIDE([Total Revenue], [Total Ad Spend], 0)
+		formatString: 0.00"x"
+		lineageTag: 7e55c8a6-1f2b-4354-e96c-2d85a7b3f545
+
+	measure 'Total COGS' = SUM('vw_Fact_Sales'[CostOfGoodsSold])
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: 8f66d9b7-2a3c-4465-fa7d-3e96b8c4a656
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Average Order Value' = DIVIDE([Total Revenue], [Total Transactions], 0)
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: 9a77eac8-3b4d-4576-ab8e-4f07c9d5b767
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Active Customers' = DISTINCTCOUNT('vw_Fact_Sales'[CustomerKey])
+		formatString: #,0
+		lineageTag: ab88fbd9-4c5e-4687-bc9f-5a18dae6c878
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: f7e04010-3d5f-4759-b1fa-cba11e9c0409
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

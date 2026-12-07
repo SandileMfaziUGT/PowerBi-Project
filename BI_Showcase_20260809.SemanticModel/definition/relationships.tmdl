@@ -1,0 +1,32 @@
+relationship cfb965d8-7137-4296-b9d6-ad81963054ad
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_Fact_Sales.OrderDate
+	toColumn: LocalDateTable_c1ceed84-aef1-4ddf-a17e-292590e6a76c.Date
+
+relationship a903215a-157a-4a91-b65e-2995690e6f36
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_Fact_Sales.OrderTimestamp
+	toColumn: LocalDateTable_510df1c0-6ea6-40f8-8e7f-a492bc9776ab.Date
+
+relationship 4b37ac7c-dbc8-479d-89c4-09c18644d3b2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_Fact_MarketingSpend.SpendDate
+	toColumn: LocalDateTable_99d4eb70-9459-4a5b-a25d-b8cd1b79d48b.Date
+
+relationship 5c143713-c84d-4d65-9692-cbca5eb052bf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_Dim_Customer.AccountCreatedDate
+	toColumn: LocalDateTable_c1050ce7-ad44-4942-ba9c-48d7b4ed9ffe.Date
+
+relationship AutoDetected_e6777dc1-6939-4902-b842-e745f135626f
+	fromColumn: vw_Fact_Sales.CustomerKey
+	toColumn: vw_Dim_Customer.CustomerKey
+
+relationship cd3ce7da-ddde-45f4-2be8-1f50c0bbd148
+	fromColumn: vw_Fact_Sales.OrderDateKey
+	toColumn: Dim_Date.DateKey
+
+relationship bb1e3745-2a73-848f-c701-fce721110585
+	fromColumn: vw_Fact_MarketingSpend.SpendDateKey
+	toColumn: Dim_Date.DateKey
+

@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["vw_Fact_Sales","vw_Fact_MarketingSpend","vw_Dim_Customer","_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table vw_Fact_Sales
+ref table DateTableTemplate_68ed5706-35c6-46db-8230-b3832440be30
+ref table LocalDateTable_c1ceed84-aef1-4ddf-a17e-292590e6a76c
+ref table LocalDateTable_510df1c0-6ea6-40f8-8e7f-a492bc9776ab
+ref table vw_Fact_MarketingSpend
+ref table LocalDateTable_99d4eb70-9459-4a5b-a25d-b8cd1b79d48b
+ref table vw_Dim_Customer
+ref table LocalDateTable_c1050ce7-ad44-4942-ba9c-48d7b4ed9ffe
+ref table Dim_Date
+ref table _Measures
+
+ref cultureInfo en-US
+
